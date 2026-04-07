@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}{{ action }} Book | Library System{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h2>{{ action }} Book</h2>
+  <form method="post">
+    <label for="title">Title</label>
+    <input id="title" name="title" value="{{ book.title or '' }}" required>
+
+    <label for="author">Author</label>
+    <input id="author" name="author" value="{{ book.author or '' }}" required>
+
+    <label for="year">Year</label>
+    <input id="year" name="year" type="number" value="{{ book.year or '' }}">
+
+    <label for="isbn">ISBN</label>
+    <input id="isbn" name="isbn" value="{{ book.isbn or '' }}">
+
+    <div style="margin-top: 16px; display: flex; gap: 8px;">
+      <button class="btn btn-primary" type="submit">{{ action }}</button>
+      <a class="btn btn-muted" href="{{ url_for('books') }}">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
